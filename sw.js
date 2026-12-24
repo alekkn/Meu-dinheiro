@@ -1,5 +1,5 @@
 /* Faz o app abrir na hora e funcionar sem internet. Os valores não passam por aqui. */
-const CAIXA = 'meudinheiro-b8277697', ARQS = ['./', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest'];
+const CAIXA = 'meudinheiro-2c5a82cb', ARQS = ['./', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ARQS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('meudinheiro-') && k != CAIXA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
